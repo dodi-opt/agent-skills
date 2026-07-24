@@ -1,0 +1,53 @@
+# agent-skills
+
+dodi-opt의 Claude Code 플러그인 마켓플레이스. 개발 워크플로우용 스킬/플러그인을 모아두는 저장소입니다.
+
+## 설치
+
+어떤 컴퓨터에서든 Claude Code 안에서 두 줄:
+
+```
+/plugin marketplace add dodi-opt/agent-skills
+/plugin install dev-workflow@agent-skills
+```
+
+업데이트 받기 (저장소에 새 커밋이 올라온 뒤):
+
+```
+/plugin marketplace update agent-skills
+```
+
+관리: `/plugin` (대화형 관리자 — 활성화/비활성화/업데이트/제거), `/reload-plugins` (재시작 없이 반영)
+
+## 플러그인 목록
+
+| 플러그인 | 설명 | 문서 |
+|---|---|---|
+| `dev-workflow` | `/dev` 하나로 조사 → 계획 → 구현 파이프라인 실행. 언어/스택 독립, `tasks/*.md`로 세션·머신 간 이어하기 | [README](plugins/dev-workflow/README.md) |
+
+## 저장소 구조
+
+```
+agent-skills/
+├── .claude-plugin/
+│   └── marketplace.json          ← 카탈로그: 플러그인 목록과 위치
+└── plugins/
+    └── dev-workflow/             ← 플러그인 하나 = 폴더 하나
+        ├── .claude-plugin/plugin.json
+        └── skills/<스킬이름>/SKILL.md
+```
+
+## 새 플러그인 추가하는 법
+
+1. `plugins/<새이름>/` 폴더 생성, 안에 `.claude-plugin/plugin.json` + `skills/<스킬>/SKILL.md`
+2. 루트 `.claude-plugin/marketplace.json`의 `plugins` 배열에 항목 추가:
+   ```json
+   { "name": "<새이름>", "source": "./plugins/<새이름>", "description": "...", "version": "1.0.0" }
+   ```
+3. commit & push → 각 컴퓨터에서 `/plugin marketplace update agent-skills` 후 `/plugin install <새이름>@agent-skills`
+
+## 기존 플러그인 수정하는 법
+
+1. SKILL.md 수정
+2. 해당 플러그인의 `plugin.json`과 marketplace.json 항목의 `version` 올리기 (예: 1.0.0 → 1.0.1)
+3. commit & push → 각 컴퓨터에서 `/plugin marketplace update agent-skills`

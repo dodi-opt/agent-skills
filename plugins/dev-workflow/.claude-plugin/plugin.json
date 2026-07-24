@@ -1,0 +1,9 @@
+{
+  "name": "dev-workflow",
+  "displayName": "Dev Workflow (Research → Plan → Implement)",
+  "description": "Language-agnostic 3-stage development pipeline: /dev routes any task through feature research, codebase analysis & planning, and plan-driven implementation, connected via tasks/ documents.",
+  "version": "1.0.0",
+  "author": {
+    "name": "dodi-opt"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "agent-skills",
+  "owner": {
+    "name": "dodi-opt"
+  },
+  "plugins": [
+    {
+      "name": "dev-workflow",
+      "source": "./plugins/dev-workflow",
+      "description": "Research → Plan → Implement pipeline with /dev orchestrator. Stack-agnostic; state lives in tasks/*.md so work resumes across sessions and machines.",
+      "version": "1.0.0",
+      "category": "workflow",
+      "keywords": ["planning", "research", "implementation", "workflow"]
+    }
+  ]
+}
