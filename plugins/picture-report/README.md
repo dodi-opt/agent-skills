@@ -1,15 +1,18 @@
 # Picture Report Plugin (그림 설명 보고서)
 
-구조·흐름·"전에는 이랬고 지금은 이렇다"를 **줄 그림과 짧은 글**로 설명하는 보고서(HTML 한 파일)를 만듭니다. 이 일을 처음 듣는 사람이 그림 한 장을 보고 무슨 말인지 알 수 있게 하는 것이 목표입니다.
+"지금 구조가 이렇다"와 "전에는 이랬고 지금은 이렇다"를 **그림과 짧은 글**로 설명하는 보고서(HTML 한 파일)를 만듭니다. 이 일을 처음 듣는 사람이 그림 한 장을 보고 무슨 말인지 알 수 있게 하는 것이 목표입니다.
 
 포함 스킬 1개: `picture-report`
 
 ## 언제 쓰나
 
-- 구조 설명: A, B, C가 서로 무엇을 주고받는지
-- 흐름 설명: 신호(요청, 물건)가 어디를 거쳐 가는지, 어디서 기다리는지
-- 전·후 비교: 전에는 이랬는데 지금은 이렇게 고쳤다
-- 개선 작업 보고: 고친 것 여러 개를 하나씩 그림으로
+| 종류 | 이렇게 요청 | 나오는 것 |
+|---|---|---|
+| **구조 설명** | "지금 구조를 그려줘", "어떻게 돌아가는지 설명해줘" | 큰 그림(누가 누구와 무엇을) → 하나를 처음부터 끝까지 따라가 보기 → 한 장으로 정리 |
+| **전·후 비교** | "뭘 고쳤는지 전·후로 그려줘", 개선 보고 | 큰 그림 → 고친 것마다 전·지금 그림 → 한 장으로 정리 |
+| **둘 다** | "구조부터 설명하고 고친 것도" | 위 둘을 이어서 |
+
+전·후를 말하지 않으면 구조 설명으로 만듭니다.
 
 발표 슬라이드(PPT)나 숫자만 모아 보는 대시보드에는 맞지 않습니다.
 
@@ -69,7 +72,8 @@ plugins/picture-report/
       figkit.py                    그리기 도구
       check_report.py              기계 검사 + 캡처
     assets/
-      build_template.py            시작 틀 (완성 예 두 그림이 들어 있음)
+      build_template_structure.py  시작 틀: 구조 설명 (지어낸 예: 온라인 주문)
+      build_template.py            시작 틀: 전·후 비교
 ```
 
 `example/`과 `shots/`는 업무 자료라서 이 공개 저장소에 올리지 않습니다(`.gitignore`). 처음 만든 PC에만 있습니다. 없어도 스킬은 동작하고, 그리는 법은 `assets/build_template.py`와 `references/figure-patterns.md`에 있습니다.
@@ -99,11 +103,11 @@ Claude Code 안에서:
 필요한 것: Python 3(추가 설치 없음), Chrome 또는 Edge(캡처용).
 
 ```
-python skills/picture-report/assets/build_template.py
-python skills/picture-report/scripts/check_report.py skills/picture-report/assets/example_report.html
+python skills/picture-report/assets/build_template_structure.py
+python skills/picture-report/scripts/check_report.py skills/picture-report/assets/example_structure.html
 ```
 
-두 번째 명령이 `FAIL 0`으로 끝나고 `example_report_check/` 폴더에 캡처가 생기면 정상입니다.
+두 번째 명령이 `FAIL 0`으로 끝나고 `example_structure_check/` 폴더에 캡처가 생기면 정상입니다. 전·후 비교 예는 `build_template.py`와 `example_report.html`로 같은 방법으로 봅니다.
 
 ## 수정한 뒤
 

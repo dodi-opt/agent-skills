@@ -1,6 +1,6 @@
 __pycache__/
 *_check/
-plugins/picture-report/skills/picture-report/assets/example_report.html
+plugins/picture-report/skills/picture-report/assets/example_*.html
 
 # 업무 자료가 든 예시와 캡처: 이 저장소는 공개라서 올리지 않는다 (이 PC에만 둔다)
 plugins/picture-report/skills/picture-report/references/example/

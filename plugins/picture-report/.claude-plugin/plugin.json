@@ -2,7 +2,7 @@
   "name": "picture-report",
   "displayName": "Picture Report (그림 설명 보고서)",
   "description": "Builds a one-file HTML report that explains structure, flow and before/after changes with lane diagrams and short plain text, checked by a checklist and an automatic overlap/term checker.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "dodi-opt"
   }

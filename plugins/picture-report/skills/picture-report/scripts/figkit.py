@@ -7,7 +7,8 @@
 
 들어 있는 것
   T, R, A, DOT, VLINE, svg   기본 도형 (글자, 상자, 화살표, 점, 세로선, 그림 틀)
-  LaneFigure                 "줄 그림": 등장인물마다 가로줄 하나, 왼쪽에서 오른쪽으로 시간. 전/지금 비교에 쓴다
+  BoxFigure                  "큰 그림": 등장인물을 상자로, 오가는 길을 번호 붙은 화살표로. 구조를 한 장에 보여 줄 때
+  LaneFigure                 "줄 그림": 등장인물마다 가로줄 하나, 왼쪽에서 오른쪽으로 시간. 하나를 따라가 보기, 전/지금 비교
   cards, card, big_card, table, easy, cap, tags   글 부품
   page                       완성된 HTML 한 파일 (밝은/어두운 화면, 외부 자원 없음)
 
@@ -72,10 +73,11 @@ class LaneFigure:
         self.names, self.gap, self.head, self.foot = list(names), gap, head, foot
         self.body, self.top = [], 0
 
-    def panel(self, title):
+    def panel(self, title=None):
+        """title 을 주지 않으면 제목 없는 한 장(지금 구조에서 하나를 따라가 보는 그림)."""
         if self.top:
             self.body.append('<line x1="20" y1="%d" x2="885" y2="%d" class="lane"/>' % (self.top, self.top))
-        p = Panel(self, title, self.top + self.head)
+        p = Panel(self, title, self.top + (self.head if title else self.head-30))
         self.top = p.bottom + self.foot
         return p
 
@@ -89,7 +91,8 @@ class Panel:
         self.y = {n: y0 + fig.gap*i for i, n in enumerate(fig.names)}
         self.first, self.last = fig.names[0], fig.names[-1]
         self.bottom = self.y[self.last]
-        self.b.append(T(20, y0-55, title, 'h', 'start'))
+        if title:
+            self.b.append(T(20, y0-55, title, 'h', 'start'))
         for n in fig.names:
             self.b += [T(20, self.y[n]+5, n, 'b', 'start'), '<line x1="150" y1="%d" x2="885" y2="%d" class="lane"/>' % (self.y[n], self.y[n])]
 
@@ -163,6 +166,102 @@ class Panel:
         """줄 기준으로 글자만 놓기."""
         self.b.append(T(x, self.y[lane]+dy, text, cls, anchor))
         return self
+
+
+# ------------------------------------------------------------------ 큰 그림
+def text_width(s, size=14):
+    """글자 폭 어림(check_report.py 와 같은 계산). 한글 한 글자 = 글자 크기의 0.95배."""
+    w = 0.0
+    for ch in s:
+        if ch == ' ':
+            w += 0.30
+        elif ord(ch) >= 0x1100:
+            w += 0.95
+        elif ch.isdigit():
+            w += 0.56
+        elif ch.isupper():
+            w += 0.68
+        elif ch.isalpha():
+            w += 0.53
+        elif ch in '°·\'".,:;!|()[]':
+            w += 0.34
+        else:
+            w += 0.58
+    return w*size
+
+
+class BoxFigure:
+    """큰 그림: 등장인물 2~3개를 상자로, 그 사이를 오가는 길을 번호 붙은 화살표로 그린다. 보고서의 첫 그림.
+
+        fig = BoxFigure(['손님 앱', '가게 서버', '주방 화면'], subs={'손님 앱': ['메뉴 고르기', '알림 받기']})
+        fig.part('가게 서버', '주문 장부', '주문을 차례로 적어 둠')          # 상자 안의 부품 (new=True 면 초록 = 이번에 새로 만든 것)
+        fig.link('손님 앱', '가게 서버', '주문 보냄', what='고른 메뉴와 수량')  # 번호는 부른 순서대로 ①②③…
+        fig.link('가게 서버', '손님 앱', '알림 보냄', what='"다 됐어요"', new=True)   # new=True 면 파랑 점선 = 새 길
+        html = fig.render('이 그림의 한 문장') + cap('…') + fig.table()
+
+    길은 이웃한 상자 사이에만 그린다. 길 이름이 상자 사이 폭보다 길면 오류를 낸다(이름을 줄인다).
+    table() 은 그림과 같은 번호로 '길 | 누가 → 누구에게 | 무엇을' 표를 만든다. 큰 그림 바로 아래에 둔다.
+    """
+    NUM = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫'
+
+    def __init__(self, names, subs=None, top=20):
+        if not 2 <= len(names) <= 3:
+            raise ValueError('등장인물은 2~3개. 더 많으면 묶거나 그림을 나눈다: %r' % (names,))
+        self.names, self.top, self.subs = list(names), top, dict(subs or {})
+        self.bw = 190 if len(names) == 3 else 260
+        self.gap = (W - 40 - len(names)*self.bw)/(len(names)-1)
+        self.x = {n: 20 + i*(self.bw+self.gap) for i, n in enumerate(self.names)}
+        self.parts = {n: [] for n in self.names}
+        self.links, self.rows = [], {}
+
+    def part(self, actor, title, sub='', new=False):
+        for text, size in ((title, 14.6), (sub, 13)):
+            if text_width(text, size) > self.bw-36:
+                raise ValueError('상자 안 글자가 길다(%.0f > %.0f): %s' % (text_width(text, size), self.bw-36, text))
+        self.parts[actor].append((title, sub, new))
+        return self
+
+    def link(self, a, b, label, what='', new=False):
+        ia, ib = self.names.index(a), self.names.index(b)
+        if abs(ia-ib) != 1:
+            raise ValueError('길은 이웃한 상자 사이에만 그린다: %s → %s' % (a, b))
+        num = self.NUM[len(self.links)]
+        text = num + ' ' + label
+        if text_width(text, 14.6) > self.gap-14:
+            raise ValueError('길 이름이 길다(%.0f > %.0f). 줄인다: %s' % (text_width(text, 14.6), self.gap-14, label))
+        pair = min(ia, ib)
+        row = self.rows.get(pair, 0)
+        self.rows[pair] = row+1
+        self.links.append(dict(a=a, b=b, text=text, what=what, new=new, pair=pair, row=row, right=ib > ia))
+        return num
+
+    def render(self, label):
+        nrow = max(list(self.rows.values()) or [1])
+        npart = max(len(v) for v in self.parts.values())
+        nsub = max([len(v) for v in self.subs.values()] or [0])
+        body = max(nrow*48 + 24, npart*74 + 4, nsub*22 + 40, 110)
+        h = 52 + body
+        b = []
+        for n in self.names:
+            x, cx = self.x[n], self.x[n] + self.bw/2
+            b += [R(x, self.top, self.bw, h, 'box', 10), T(cx, self.top+32, n, 'h')]
+            for k, (title, sub, new) in enumerate(self.parts[n]):
+                y = self.top + 52 + k*74
+                b += [R(x+12, y, self.bw-24, 62, 'okbox' if new else 'inner', 8), T(cx, y+(26 if sub else 36), title, 'b')]
+                if sub:
+                    b.append(T(cx, y+46, sub, 'lab'))
+            if not self.parts[n]:
+                for k, line in enumerate(self.subs.get(n, [])):
+                    b.append(T(cx, self.top+78+k*22, line, 'lab'))
+        for ln in self.links:
+            left = self.x[self.names[ln['pair']]] + self.bw
+            x1, x2, y = left+3, left+self.gap-3, self.top + 76 + ln['row']*48
+            b.append(A(x1, y, x2-2, y, 'arn' if ln['new'] else 'ar') if ln['right'] else A(x2, y, x1+2, y, 'arn' if ln['new'] else 'ar'))
+            b.append(T((x1+x2)/2, y-9, ln['text'], 'newt' if ln['new'] else ''))
+        return svg(W, self.top + h + 24, label, b)
+
+    def table(self):
+        return table(['길', '누가 → 누구에게', '무엇을'], [[ln['text'], '%s → %s' % (ln['a'], ln['b']), ln['what']] for ln in self.links])
 
 
 # ------------------------------------------------------------------ 글 부품
