@@ -25,7 +25,7 @@ dodi-opt의 Claude Code 플러그인 마켓플레이스. 개발 워크플로우�
 | 플러그인 | 설명 | 문서 |
 |---|---|---|
 | `dev-workflow` | `/dev` 하나로 조사 → 계획 → 구현 파이프라인 실행. 언어/스택 독립, `tasks/*.md`로 세션·머신 간 이어하기 | [README](plugins/dev-workflow/README.md) |
-| `picture-report` | 지금 구조, 흐름, 전/후 비교를 그림으로 설명하는 보고서(HTML 한 파일). 체크리스트와 자동 검사로 품질을 맞춤 | [README](plugins/picture-report/README.md) |
+| `picture-report` | 누가 누구와 무엇을 주고받는지(구조, 흐름, 전/후 비교)를 그림으로 설명하는 보고서(HTML 한 파일). 화살표는 이름으로 잇고, 체크리스트와 자동 검사로 품질을 맞춤 | [README](plugins/picture-report/README.md) |
 
 ## 저장소 구조
 

@@ -21,7 +21,7 @@
       "name": "picture-report",
       "source": "./plugins/picture-report",
       "description": "그림으로 설명하는 보고서(HTML 한 파일). 구조·흐름·전/후 비교를 줄 그림과 짧은 글로, 체크리스트와 자동 검사(글자 겹침·금지어·화면 캡처)로 품질을 맞춘다.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "documentation",
       "keywords": [
         "report",
