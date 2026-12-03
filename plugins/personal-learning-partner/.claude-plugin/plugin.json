@@ -1,0 +1,8 @@
+{
+  "name": "personal-learning-partner",
+  "description": "자료에 근거한 한국어 맞춤 튜터링과 복습을 지원하고, 조작 가능한 그래픽과 퀴즈가 담긴 오프라인 HTML 교재를 만듭니다.",
+  "version": "2.1.0",
+  "author": {
+    "name": "dodi-opt"
+  }
+}

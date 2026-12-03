@@ -1,15 +1,16 @@
 # agent-skills
 
-dodi-opt의 Claude Code 플러그인 마켓플레이스. 개발 워크플로우와 문서 작성용 스킬/플러그인을 모아두는 저장소입니다.
+dodi-opt의 Claude Code 플러그인 마켓플레이스. 개발 워크플로우, 문서 작성, 개인 학습용 스킬/플러그인을 모아두는 저장소입니다.
 
 ## 설치
 
-어떤 컴퓨터에서든 Claude Code 안에서 두 줄:
+어떤 컴퓨터에서든 Claude Code에서 마켓플레이스를 추가한 뒤 원하는 플러그인을 설치합니다.
 
 ```
 /plugin marketplace add dodi-opt/agent-skills
 /plugin install dev-workflow@agent-skills
 /plugin install picture-report@agent-skills
+/plugin install personal-learning-partner@agent-skills
 ```
 
 업데이트 받기 (저장소에 새 커밋이 올라온 뒤):
@@ -26,6 +27,7 @@ dodi-opt의 Claude Code 플러그인 마켓플레이스. 개발 워크플로우�
 |---|---|---|
 | `dev-workflow` | `/dev` 하나로 조사 → 계획 → 구현 파이프라인 실행. 언어/스택 독립, `tasks/*.md`로 세션·머신 간 이어하기 | [README](plugins/dev-workflow/README.md) |
 | `picture-report` | 누가 누구와 무엇을 주고받는지(구조, 흐름, 전/후 비교)를 그림으로 설명하는 보고서(HTML 한 파일). 화살표는 이름으로 잇고, 체크리스트와 자동 검사로 품질을 맞춤 | [README](plugins/picture-report/README.md) |
+| `personal-learning-partner` | 한국어 맞춤 튜터링, 인터랙티브 HTML 교재, 인출 연습과 학습 기록 | [README](plugins/personal-learning-partner/README.md) |
 
 ## 저장소 구조
 
@@ -37,7 +39,8 @@ agent-skills/
     ├── dev-workflow/             ← 플러그인 하나 = 폴더 하나
     │   ├── .claude-plugin/plugin.json
     │   └── skills/<스킬이름>/SKILL.md
-    └── picture-report/
+    ├── picture-report/
+    └── personal-learning-partner/
 ```
 
 공개 저장소입니다. 업무 자료(회사 화면, 설비 주소, 운전 기록)는 올리지 않습니다. 그런 예시는 `.gitignore`로 빼고 각 PC에만 둡니다.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Personal Learning Partner"
+  short_description: "자료에 근거한 한국어 맞춤 튜터링, 실험 교재와 지연 복습"
+  default_prompt: "$personal-learning-partner 내가 가져온 자료로 한 개념씩 공부하고, 새로운 문제를 혼자 풀 수 있는지 확인해 줘."
